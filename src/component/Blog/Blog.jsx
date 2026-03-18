@@ -1,7 +1,6 @@
 import React from 'react';
 import { FaBookmark } from "react-icons/fa";
-const Blog = ({ blog }) => {
-    console.log(blog)
+const Blog = ({ blog, handleBookMark, handleReadingTime }) => {
     return (
         <div className='py-4 space-y-2'>
             <h2 className='text-2xl font-bold'>{blog.title}</h2>
@@ -17,7 +16,7 @@ const Blog = ({ blog }) => {
                 </div>
                 <div className='flex items-center gap-4'>
                     <p>{blog.reading_time} Min Read</p>
-                    <button className='cursor-pointer'><FaBookmark size={25} color='red' />
+                    <button onClick={()=>handleBookMark(blog)} className='cursor-pointer'><FaBookmark size={25} color='red' />
                     </button>
                 </div>
             </div>
@@ -29,6 +28,7 @@ const Blog = ({ blog }) => {
                     }
                 </div>
             </div>
+            <button onClick={()=>handleReadingTime(blog)} className='px-2 py-1 rounded-xl bg-red-600 font-bold text-white cursor-pointer '>Mark as Read</button>
         </div>
     );
 };
